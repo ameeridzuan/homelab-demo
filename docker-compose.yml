@@ -1,0 +1,30 @@
+services:
+  backend-svc:
+    build:
+      context: ./backend-service
+    container_name: backend-svc
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  frontend-api:
+    build:
+      context: ./frontend-api
+    container_name: frontend-api
+    environment:
+      - PORT=3000
+      - BACKEND_URL=http://backend-svc:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend-svc:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3

@@ -1,0 +1,15 @@
+{
+  "name": "frontend-api",
+  "version": "1.0.0",
+  "description": "System A - Express frontend API and dashboard for K3s homelab testing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
